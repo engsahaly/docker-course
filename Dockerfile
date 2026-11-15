@@ -1,8 +1,7 @@
 FROM php:8.4-apache
 
-# WORKDIR /guestbook
-WORKDIR /var/www/html/
+WORKDIR /var/www/html
 
-COPY /src .
+COPY index.php .
 
-CMD ["php", "./src/index.php"]
+CMD ["php", "./index.php"]
