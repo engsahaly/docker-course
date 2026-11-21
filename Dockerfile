@@ -4,4 +4,6 @@ WORKDIR /var/www/html
 
 COPY index.php .
 
-CMD ["php", "./index.php"]
+EXPOSE 80
+
+# CMD ["php", "./index.php"]
