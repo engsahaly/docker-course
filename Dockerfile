@@ -10,6 +10,8 @@ RUN composer install
 
 COPY . .
 
+RUN chmod 666 data/visits.txt
+
 EXPOSE 80
 
 # CMD ["php", "./index.php"]
