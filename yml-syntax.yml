@@ -1,0 +1,23 @@
+key: value
+name: mahmoud anwar
+address: cairo - egypt
+
+Family-tree:
+  family1:
+    father: ahmed
+    mother: menna
+    children: 
+      son: yasser
+      daughter: sara
+
+  family2:
+    father: ahmed
+    mother: menna
+    children: 
+      sons: 
+        - ahmed
+        - mahmoud
+        - mohammed
+      daughters: 
+        - manar
+        - heba

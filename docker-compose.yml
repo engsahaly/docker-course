@@ -1,0 +1,22 @@
+name: guestbook
+
+services:
+  app:
+    container_name: guestbook-container
+    build: .
+    # image: engsahaly/guestbook:1.0
+    ports:
+      - "8080:80"
+    volumes:
+      - D:/laragon/www/guestbook:/var/www/html
+
+  redis:
+    container_name: redis
+    image: redis:8.2
+    command: redis-server --save 60 1 --loglevel warning
+    volumes:
+      - redisVisitsCount:/data
+
+volumes:
+  redisVisitsCount:
+    name: redisVisitsCount
