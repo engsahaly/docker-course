@@ -1,0 +1,13 @@
+name: guestbook
+
+services:
+  app:
+    build:
+      context: .
+      target: development
+    ports:
+      - "8080:80"
+    volumes:
+      - D:/laragon/www/guestbook:/var/www/html
+    environment:
+      - APP_DEBUG=true

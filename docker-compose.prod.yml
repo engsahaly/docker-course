@@ -1,0 +1,11 @@
+name: guestbook
+
+services:
+  app:
+    build:
+      context: .
+      target: production
+    ports:
+      - "8000:80"
+    environment:
+      - APP_DEBUG=false
