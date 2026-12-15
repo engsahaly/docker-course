@@ -5,6 +5,9 @@ services:
     container_name: guestbook-container
     env_file:
       - ./.env
+    depends_on:
+      - mysql
+      - redis
 
   redis:
     container_name: redis
@@ -13,6 +16,17 @@ services:
     volumes:
       - redisVisitsCount:/data
 
+  mysql:
+    image: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: guestbook
+    volumes:
+      - mysql-data:/var/lib/mysql
+
 volumes:
   redisVisitsCount:
     name: redisVisitsCount
+  mysql-data:
+    name: mysql-data

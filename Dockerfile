@@ -2,6 +2,7 @@ FROM php:8.4-apache AS base
 
 RUN apt update && apt install -y unzip
 COPY --from=composer /usr/bin/composer /usr/bin/composer
+RUN docker-php-ext-install pdo_mysql
 
 WORKDIR /var/www/html
 
